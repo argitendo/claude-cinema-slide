@@ -1,0 +1,14 @@
+{
+  "name": "argitendo-cinema-slide",
+  "private": true,
+  "description": "Cinematic WebGL presentations in one HTML file, plus the Claude skill that builds them.",
+  "scripts": {
+    "build:example": "python3 skill/cinema-slide/engine/build.py examples/air-datacenter/w0-common.js examples/air-datacenter/w1-prompt.js examples/air-datacenter/w2-heat.js examples/air-datacenter/w3-roof.js examples/air-datacenter/w4-glasses.js examples/air-datacenter/w5-pools.js examples/air-datacenter/w6-town.js examples/air-datacenter/w7-ocean.js examples/air-datacenter/w8-answer.js --title \"Seberapa Haus Satu Pertanyaan AI?\" --footer \"© argitendo · argitendo.com\""
+  },
+  "dependencies": {
+    "three": "0.159.0",
+    "@fontsource/newsreader": "^5.3.0",
+    "@fontsource/inter": "^5.3.0",
+    "@fontsource/jetbrains-mono": "^5.3.0"
+  }
+}
