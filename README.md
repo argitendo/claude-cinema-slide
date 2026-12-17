@@ -2,6 +2,8 @@
 
 Cinematic presentations made entirely in code: one HTML file, real-time WebGL, shader transitions, camera moves and procedural sound. No AI-generated images or video.
 
+![cinema-slide demo](docs/demo.gif)
+
 This repo contains two things:
 
 1. **The `cinema-slide` Claude skill**, instructions that let Claude build decks like this from a brief and a list of facts.
@@ -45,6 +47,19 @@ What happens next:
 1. Claude drafts a brief and a list of facts with sources. Check the numbers, then reply "ok".
 2. Claude builds every scene on its own and checks the result through screenshots. This can take a while.
 3. Claude hands over the deck as a single HTML page. Open it on a laptop, watch it, then ask for changes by scene number, e.g. "scene 3 is too dark".
+
+### Tips
+
+- Bring your own facts and sources if you have them. The skill checks every number before it builds, and a deck is only as good as its facts.
+- One idea per scene works best. Six to eight scenes is the sweet spot.
+- Describe a feeling or a visual for each scene if you have one in mind ("the city slowly runs out of water"). Otherwise Claude picks the visual metaphor.
+- Ask for revisions by scene number and be specific: "scene 2, slower camera", "scene 5, bigger numbers".
+
+## The example deck
+
+"Seberapa Haus Satu Pertanyaan AI?" follows one AI question from a chat box to a chip, a cooling tower, a glass of water, 16,500 Olympic pools, a town's water supply and back into the ocean.
+
+![The 8 scenes of the example deck](docs/scenes.jpg)
 
 ## Building the example deck
 
