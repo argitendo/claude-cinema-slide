@@ -1,88 +1,90 @@
 # cinema-slide
 
-Presentasi sinematik yang semuanya dibuat dengan kode: satu file HTML, WebGL real-time, transisi shader, gerakan kamera, dan suara prosedural. Tanpa gambar atau video AI.
+Cinematic presentations made entirely in code: one HTML file, real-time WebGL, shader transitions, camera moves and procedural sound. No AI-generated images or video.
 
-Repo ini berisi dua hal:
+This repo contains two things:
 
-1. **Skill Claude `cinema-slide`**, instruksi yang membuat Claude membangun deck seperti ini dari brief dan daftar fakta.
-2. **Engine dan contoh deck**: "Seberapa Haus Satu Pertanyaan AI?", 8 scene tentang air dan data center.
+1. **The `cinema-slide` Claude skill**, instructions that let Claude build decks like this from a brief and a list of facts.
+2. **The engine and an example deck**: "Seberapa Haus Satu Pertanyaan AI?" ("How Thirsty Is One AI Question?"), 8 scenes about water and data centers.
 
-## Isi repo
+## What's inside
 
 ```
-release/cinema-slide.zip                  skill siap upload ke Claude
-skill/cinema-slide/SKILL.md               instruksi skill
-skill/cinema-slide/engine/engine.js       stage, beat, teks, post-processing, transisi, audio, kontrol presenter
-skill/cinema-slide/engine/template.html   kerangka HTML
-skill/cinema-slide/engine/build.py        menggabungkan engine + scene jadi satu file HTML
-skill/cinema-slide/engine/walk.py         screenshot headless per beat (untuk self-review)
-examples/air-datacenter/                  8 scene contoh
+release/cinema-slide.zip                  skill, ready to upload to Claude
+skill/cinema-slide/SKILL.md               skill instructions
+skill/cinema-slide/engine/engine.js       stage, beats, text, post-processing, transitions, audio, presenter controls
+skill/cinema-slide/engine/template.html   HTML shell
+skill/cinema-slide/engine/build.py        bundles engine + scenes into one HTML file
+skill/cinema-slide/engine/walk.py         headless screenshot per beat (for self-review)
+examples/air-datacenter/                  8 example scenes
 ```
 
-## Pakai skill-nya
+## Using the skill
 
-### Di Claude (web, desktop, mobile)
+### In Claude (web, desktop, mobile)
 
-1. Download `release/cinema-slide.zip` dari repo ini. Jangan di-unzip.
-2. Pastikan fitur code execution dan pembuatan file aktif di pengaturan Claude.
-3. Buka **Customize > Skills**, klik **+**, pilih **Create skill**, lalu **Upload a skill**, dan upload zip tadi.
-4. Pastikan toggle `cinema-slide` menyala.
+1. Download `release/cinema-slide.zip` from this repo. Don't unzip it.
+2. Make sure code execution and file creation are turned on in your Claude settings.
+3. Go to **Customize > Skills**, click **+**, choose **Create skill**, then **Upload a skill**, and upload the zip.
+4. Make sure the `cinema-slide` toggle is on.
 
-### Di Claude Code
+### In Claude Code
 
-Salin folder `skill/cinema-slide` ke `~/.claude/skills/` (untuk semua project) atau ke `.claude/skills/` di dalam project.
+Copy the `skill/cinema-slide` folder to `~/.claude/skills/` (all projects) or to `.claude/skills/` inside a project.
 
-### Cara minta presentasinya
+### Asking for a deck
 
-Untuk hasil terbaik, pakai Opus dengan effort High atau lebih tinggi, lalu tulis misalnya:
+For best results use Opus with effort set to High or above, then write something like:
 
-> Pakai skill cinema-slide. Bikin presentasi 6 scene tentang [topik] untuk [audiens], teks di layar bahasa Indonesia.
+> Use the cinema-slide skill. Make a 6-scene presentation about [topic] for [audience].
 
-Alurnya:
+The on-screen text can be in any language; just say which one.
 
-1. Claude menyusun brief dan daftar fakta beserta sumbernya. Cek angkanya, lalu balas "ok".
-2. Claude membangun semua scene sendiri dan mengecek hasilnya lewat screenshot. Proses ini bisa makan waktu cukup lama.
-3. Claude menyerahkan deck sebagai satu halaman HTML. Buka di laptop, tonton, lalu minta revisi per nomor scene, misalnya "scene 3 terlalu gelap".
+What happens next:
 
-## Build contoh deck
+1. Claude drafts a brief and a list of facts with sources. Check the numbers, then reply "ok".
+2. Claude builds every scene on its own and checks the result through screenshots. This can take a while.
+3. Claude hands over the deck as a single HTML page. Open it on a laptop, watch it, then ask for changes by scene number, e.g. "scene 3 is too dark".
 
-Butuh Node.js dan Python 3.
+## Building the example deck
+
+Requires Node.js and Python 3.
 
 ```bash
 npm install
 npm run build:example
-# buka dist/index.html di Chrome
+# open dist/index.html in Chrome
 ```
 
-Untuk deck sendiri:
+For your own deck:
 
 ```bash
-python3 skill/cinema-slide/engine/build.py scenes/a.js scenes/b.js --title "Judul"   # opsional: --footer "teks footer"
+python3 skill/cinema-slide/engine/build.py scenes/a.js scenes/b.js --title "Title"   # optional: --footer "footer text"
 ```
 
-## Kontrol saat presentasi
+## Presenter controls
 
-`→` / Space / klik: maju · `←`: mundur · `A`: putar otomatis (enak untuk direkam) · `N`: catatan pembicara · `G`: semua scene · `F`: layar penuh · `M`: suara · `1-9`: lompat ke scene · `?`: bantuan
+`→` / Space / click: next · `←`: back · `A`: autoplay (great for screen recording) · `N`: speaker notes · `G`: scene grid · `F`: fullscreen · `M`: sound · `1-9`: jump to scene · `?`: help
 
-## Fakta di contoh deck
+## Facts in the example deck
 
-Setiap angka di layar punya caption sumber:
+Every number on screen has a source caption:
 
 - Li, Yang, Islam & Ren, "Making AI Less Thirsty", Communications of the ACM (2025)
-- Sam Altman, "The Gentle Singularity" (10 Juni 2025)
+- Sam Altman, "The Gentle Singularity" (10 June 2025)
 - Equinix, Water Usage Effectiveness
-- Google 2026 Environmental Report (data 2025)
-- Oregon Public Broadcasting dan The Oregonian (The Dalles, Oregon)
-- NOAA dan UC Berkeley (waktu tinggal air di atmosfer)
+- Google 2026 Environmental Report (2025 data)
+- Oregon Public Broadcasting and The Oregonian (The Dalles, Oregon)
+- NOAA and UC Berkeley (residence time of water in the atmosphere)
 
-Angka turunan (41 miliar liter, 16.500 kolam) adalah hitungan dan ditandai sebagai ilustrasi.
+Derived figures (41 billion liters, 16,500 pools) are calculations and are marked as illustrations.
 
-## Kredit
+## Credits
 
-Terinspirasi oleh "The Last Boring Slide" yang dipublikasikan oleh @fluxxrider. Kode di repo ini ditulis ulang dari nol.
+Inspired by "The Last Boring Slide", posted by @fluxxrider. The code in this repo was written from scratch.
 
-Dibuat oleh [Argi Tendo](https://argitendo.com).
+Made by [Argi Tendo](https://argitendo.com).
 
-## Lisensi
+## License
 
-Kode: MIT, lihat `LICENSE`. Pustaka dan font pihak ketiga: lihat `THIRD_PARTY.md`.
+Code: MIT, see `LICENSE`. Third-party libraries and fonts: see `THIRD_PARTY.md`.
